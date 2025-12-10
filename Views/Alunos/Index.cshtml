@@ -1,0 +1,47 @@
+﻿@model IEnumerable<GestaoCatrak.Models.Aluno>
+
+@{
+	ViewData["Title"] = "Alunos";
+}
+
+<h1>Alunos</h1>
+
+<p>
+	<a class="btn btn-outline-primary" asp-action="Create">Adicionar Novo</a>
+</p>
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.Nome)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Matricula)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Turma)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.Nome)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Matricula)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Turma)
+				</td>
+				<td>
+					<a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+					<a class="btn btn-primary" asp-action="Delete" asp-route-id="@item.Id">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

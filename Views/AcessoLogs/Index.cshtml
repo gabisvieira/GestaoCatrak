@@ -1,0 +1,59 @@
+﻿@model IEnumerable<GestaoCatrak.Models.AcessoLog>
+
+@{
+	ViewData["Title"] = "Registros da Catraca";
+}
+
+<h1>Registros Da Catraca</h1>
+
+<p>
+	<a class="btn btn-outline-primary" asp-action="Create">Adicionar Novo</a>
+</p>
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.Aluno)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Data)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Entrada)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Saida)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Atrasado)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.Aluno.Id)
+				</td>
+				<td>
+					@(item.Data.HasValue ? item.Data.Value.ToString("dd/MM/yyyy") : "")
+				</td>
+				<td>
+					@(item.Entrada.HasValue ? item.Entrada.Value.ToString("HH:mm") : "")
+				</td>
+				<td>
+					@item.Saida.ToString("HH:mm")
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Atrasado)
+				</td>
+				<td>
+					<a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+					<a class="btn btn-primary" asp-action="Delete" asp-route-id="@item.Id">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

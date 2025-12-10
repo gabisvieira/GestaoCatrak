@@ -1,0 +1,90 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+
+body {
+    background-color: #f2f6fc;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background-color: #0A1A2F !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: #5DA7FF !important;
+    }
+
+.main-container {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+    background-color: #124A8A;
+    border-color: #124A8A;
+}
+
+    .btn-primary:hover {
+        background-color: #0A1A2F;
+        border-color: #0A1A2F;
+    }
+
+.btn-outline-primary {
+    border-color: #124A8A;
+    color: #124A8A;
+}
+
+    .btn-outline-primary:hover {
+        background-color: #124A8A;
+        color: white;
+    }
+
+
+table thead {
+    background-color: #124A8A;
+    color: white;
+}
+
+table tbody tr:hover {
+    background-color: #e8f1ff;
+}
+
+form input,
+form select {
+    margin-bottom: 15px;
+    border-radius: 8px !important;
+}
+
+footer {
+    background-color: #0A1A2F;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+}
